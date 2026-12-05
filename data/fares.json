@@ -1,0 +1,142 @@
+{
+  "_comment": "Цены собраны вручную с официальных сайтов операторов. У каждого оператора указаны дата действия и источник. Тарифы меняются раз в год (обычно в январе), обновляйте этот файл. Тексты на трёх языках: ru, en, no.",
+  "operators": [
+    {
+      "id": "brakar",
+      "name": "Brakar (Buskerud)",
+      "match": "brakar",
+      "site": "https://brakar.no/en/prices-and-tickets/",
+      "source": "https://brakar.no/latest-news/new-prices-starting-27-januar.10036.aspx",
+      "validFrom": "2026-01-27",
+      "zoneLabel": { "ru": "Тарифных зон", "en": "Fare zones", "no": "Takstsoner" },
+      "single": {
+        "adult":   [48, 59, 71, 105, 160, 179, 211, 232, 316, 378],
+        "reduced": [24, 30, 36, 53, 80, 90, 106, 116, 158, 189]
+      },
+      "onboardSurcharge": { "adult": 20, "reduced": 0 },
+      "special": [
+        {
+          "label": { "ru": "Городской билет Buskerudbyen", "en": "City ticket, Buskerudbyen", "no": "Bybillett Buskerudbyen" },
+          "adult": 33,
+          "reduced": 17
+        }
+      ],
+      "notes": {
+        "ru": [
+          "Цена в приложениях Brakar, Vy или Entur. В автобусе или в кассе взрослый платит на 20 kr больше, детям и пенсионерам доплата не нужна.",
+          "Льготный тариф: дети и пенсионеры от 67 лет (или с карточкой NAV).",
+          "В субботу, воскресенье и праздники с одним взрослым билетом можно взять до четырёх детей до 18 лет бесплатно.",
+          "У линии 200 (Хёнефосс — Осло) свои цены на проезд через границу губернии, смотрите таблицу на сайте Brakar."
+        ],
+        "en": [
+          "Prices apply when buying in the Brakar, Vy or Entur apps. On board or at a ticket outlet adults pay 20 NOK extra; children and seniors pay no surcharge.",
+          "Reduced fare: children and seniors aged 67+ (or with a NAV card).",
+          "On Saturdays, Sundays and public holidays, up to four children under 18 travel free with one valid adult, senior or season ticket.",
+          "Route 200 (Hønefoss–Oslo) has its own prices across the county border; see Brakar's price table."
+        ],
+        "no": [
+          "Prisen gjelder kjøp i appene til Brakar, Vy eller Entur. Kjøper du om bord eller på salgssted, betaler voksne 20 kr ekstra. Barn og honnør betaler ikke tillegg.",
+          "Honnørpris: barn og pensjonister fra 67 år (eller med honnørkort fra NAV).",
+          "Lørdag, søndag og helligdager kan du ta med inntil fire barn under 18 år gratis med gyldig voksen-, honnør- eller periodebillett.",
+          "Linje 200 (Hønefoss–Oslo) har egne priser for reiser over fylkesgrensen, se prisoversikten hos Brakar."
+        ]
+      }
+    },
+    {
+      "id": "akt",
+      "name": "AKT (Agder)",
+      "match": "agder|^akt$",
+      "site": "https://www.akt.no/english/tickets-and-prices/single-tickets/",
+      "source": "https://www.akt.no/_f/p1/i6f4da8fe-7a3b-445c-b801-eeaf7ea2c3de/plakat-a4-nye-busspriser-med-qr.pdf",
+      "validFrom": "2026-02-01",
+      "zoneLabel": { "ru": "Зон (1 зона = 1 коммуна)", "en": "Zones (1 zone = 1 municipality)", "no": "Soner (1 sone = 1 kommune)" },
+      "single": {
+        "adult":   [39, 56, 110, 155, 194, 235],
+        "reduced": [19.5, 28, 55, 77.5, 97, 117.5]
+      },
+      "onboard": {
+        "adult":   [66, 93, 184, 259, 324, 391],
+        "reduced": [33, 47, 92, 130, 162, 196]
+      },
+      "zoneMaxIsOpen": true,
+      "notes": {
+        "ru": [
+          "Для одиночного билета 1 зона всегда равна 1 коммуне. Общая зона Кристиансанн + Веннесла действует только для проездных.",
+          "Последняя строка означает «6 зон и больше».",
+          "Льготный тариф: дети 6–17 лет и пенсионеры от 67 лет.",
+          "Цена в мобильном приложении. Наличными в автобусе дороже, цена указана отдельно."
+        ],
+        "en": [
+          "For single tickets, 1 zone is always 1 municipality. The shared Kristiansand + Vennesla zone applies to season tickets only.",
+          "The last row means 6 zones or more.",
+          "Reduced fare: children aged 6–17 and seniors aged 67+.",
+          "Price is for the mobile app. Paying cash on board costs more; it is shown separately."
+        ],
+        "no": [
+          "For enkeltbillett er 1 sone alltid 1 kommune. Felles sone for Kristiansand og Vennesla gjelder bare periodebilletter.",
+          "Siste rad betyr 6 soner eller flere.",
+          "Honnørpris: barn 6–17 år og pensjonister fra 67 år.",
+          "Prisen gjelder mobilbillett. Kontantkjøp om bord er dyrere og vises separat."
+        ]
+      }
+    },
+    {
+      "id": "ruter",
+      "name": "Ruter (Oslo / Akershus)",
+      "match": "ruter",
+      "site": "https://ruter.no/billetter/priser",
+      "source": "https://ruter.no/billetter/priser/slik-bestemmes-prisene",
+      "validFrom": "2026-01-25",
+      "zoneLabel": { "ru": "Зона", "en": "Zone", "no": "Sone" },
+      "single": {
+        "adult":   [46],
+        "reduced": [null]
+      },
+      "onboardSurcharge": { "adult": 20, "reduced": 10 },
+      "special": [
+        {
+          "label": {
+            "ru": "Проездной на 30 дней, зона 1 (Осло), с 3 мая 2026",
+            "en": "30-day pass, zone 1 (Oslo), from 3 May 2026",
+            "no": "30-dagersbillett sone 1 (Oslo), fra 3. mai 2026"
+          },
+          "adult": 655,
+          "reduced": 328
+        }
+      ],
+      "notes": {
+        "ru": [
+          "Здесь указан только единый билет для зоны 1 (Осло), по данным Ruter от января 2026. Цены для других зон и льготные цены на единый билет смотрите на сайте Ruter. У Ruter есть и более новая таблица, действующая с 1 августа 2026, сверьтесь с ней.",
+          "Льготный проездной (328 kr) для пенсионеров от 67 лет. Дети и молодёжь платят 238 kr за 30 дней (с августа 2026 на весь район Ruter).",
+          "Билет на одну зону действует 60 минут после активации, за каждую дополнительную зону добавляется 30 минут.",
+          "В автобусе билет дороже: +20 kr взрослым, +10 kr детям и пенсионерам. Купите заранее в приложении Ruter.",
+          "Дети до 6 лет едут бесплатно. Пользователи инвалидных колясок тоже."
+        ],
+        "en": [
+          "Only the single ticket for zone 1 (Oslo) is listed here, per Ruter's January 2026 prices. For other zones and reduced single-ticket prices see Ruter's website. Ruter also has a newer price table valid from 1 August 2026; check it.",
+          "The reduced 30-day pass (328 NOK) is for seniors aged 67+. Children and youth pay 238 NOK for 30 days (valid across Ruter's whole area from August 2026).",
+          "A one-zone ticket is valid for 60 minutes after activation; each extra zone adds 30 minutes.",
+          "On board the ticket costs more: +20 NOK for adults, +10 NOK for children and seniors. Buy in advance in the Ruter app.",
+          "Children under 6 travel free, as do wheelchair users."
+        ],
+        "no": [
+          "Her vises bare enkeltbillett for sone 1 (Oslo), etter Ruters priser fra januar 2026. Priser for andre soner og honnørpris på enkeltbillett finner du hos Ruter. Ruter har også en nyere pristabell som gjelder fra 1. august 2026, så sjekk den.",
+          "Honnør 30-dagersbillett (328 kr) er for pensjonister fra 67 år. Barn og ungdom betaler 238 kr for 30 dager (i hele Ruters område fra august 2026).",
+          "Enkeltbillett for én sone gjelder i 60 minutter etter aktivering, og hver ekstra sone gir 30 minutter til.",
+          "Om bord er billetten dyrere: +20 kr for voksne, +10 kr for barn og honnør. Kjøp på forhånd i Ruter-appen.",
+          "Barn under 6 år reiser gratis. Rullestolbrukere reiser også gratis."
+        ]
+      }
+    }
+  ],
+  "others": [
+    { "match": "kolumbus", "name": "Kolumbus (Rogaland)", "site": "https://www.kolumbus.no" },
+    { "match": "atb", "name": "AtB (Trøndelag)", "site": "https://www.atb.no" },
+    { "match": "skyss", "name": "Skyss (Vestland)", "site": "https://www.skyss.no" },
+    { "match": "innlandstrafikk", "name": "Innlandstrafikk", "site": "https://innlandstrafikk.no" },
+    { "match": "^vy", "name": "Vy", "site": "https://www.vy.no" }
+  ],
+  "fallback": {
+    "site": "https://entur.no"
+  }
+}

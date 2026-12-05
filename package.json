@@ -1,0 +1,13 @@
+{
+  "name": "busstider",
+  "version": "1.0.0",
+  "description": "Ближайшие автобусы в Норвегии: карта, отправления в реальном времени и цены на билеты (данные Entur).",
+  "type": "module",
+  "private": true,
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node server.js",
+    "check": "node check.js",
+    "test": "node --test test/api.test.mjs"
+  }
+}
