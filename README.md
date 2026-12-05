@@ -2,9 +2,21 @@
 
 [English version](README.en.md)
 
+![Skjermbilde av Busstider med kart over Oslo og holdeplasser](docs/screenshot.png)
+
 Nettside for Norge: finn en holdeplass på kartet eller søk etter en by, og se når neste buss går (med sanntid) og hva billetten koster. Grensesnittet finnes på norsk, engelsk og russisk.
 
 Dataene kommer fra Entur sine åpne API-er ([developer.entur.no](https://developer.entur.no), lisens NLOD): Geocoder v3 til søk og holdeplasser i nærheten, og Journey Planner v3 (GraphQL) til avganger. Kartet bruker OpenStreetMap og [Leaflet](https://leafletjs.com).
+
+## Kom i gang
+
+```bash
+git clone https://github.com/z1mberz/busstider.git
+cd busstider
+npm start
+```
+
+Åpne deretter http://localhost:3000. Du trenger Node.js 20 eller nyere.
 
 ## Kjør prosjektet
 
@@ -15,6 +27,8 @@ npm start        # nettsiden på http://localhost:3000
 npm run check    # tester kontakten med det ekte Entur, én linje per forespørsel
 npm test         # API-tester mot et testoppsett av Entur, ingen internett nødvendig
 ```
+
+I Windows PowerShell, hvis `npm start` blokkeres fordi skriptkjøring er deaktivert, bruk `npm.cmd start`.
 
 Før du publiserer, sett din egen identifikator. Entur ber om formatet `selskap-applikasjon`:
 

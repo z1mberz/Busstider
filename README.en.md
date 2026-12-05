@@ -2,9 +2,21 @@
 
 [Norsk versjon](README.md)
 
+![Screenshot of Busstider showing a map of Oslo with bus stops](docs/screenshot.png)
+
 A website for Norway: find a stop on the map or search for a city, and see when the next bus leaves (with real-time data) and what the ticket costs. The interface is available in Norwegian, English and Russian.
 
 The data comes from Entur's open APIs ([developer.entur.no](https://developer.entur.no), NLOD licence): Geocoder v3 for search and nearby stops, and Journey Planner v3 (GraphQL) for departures. The map uses OpenStreetMap and [Leaflet](https://leafletjs.com).
+
+## Quick start
+
+```bash
+git clone https://github.com/z1mberz/busstider.git
+cd busstider
+npm start
+```
+
+Then open http://localhost:3000. You need Node.js 20 or newer.
 
 ## Running the project
 
@@ -15,6 +27,8 @@ npm start        # the site at http://localhost:3000
 npm run check    # tests the connection to the real Entur, one line per request
 npm test         # API tests against a test stand-in for Entur, no internet needed
 ```
+
+In Windows PowerShell, if `npm start` is blocked because script execution is disabled, use `npm.cmd start`.
 
 Before publishing, set your own identifier. Entur asks for the format `company-application`:
 

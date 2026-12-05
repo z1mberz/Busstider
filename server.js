@@ -130,7 +130,7 @@ async function serveStatic(url, res) {
   }
   if (pathname === '/') pathname = '/index.html';
   const file = resolve(PUBLIC_DIR, '.' + normalize('/' + pathname));
-  if (file !== PUBLIC_DIR && !file.startsWith(PUBLIC_DIR + sep)) {
+  if (!file.startsWith(PUBLIC_DIR + sep)) {
     res.writeHead(403, SECURITY_HEADERS);
     return res.end('Forbidden');
   }
