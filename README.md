@@ -1,95 +1,97 @@
 # Busstider
 
-Сайт для Норвегии: найди остановку на карте или по названию города и увидишь, когда придут ближайшие автобусы (с реальным временем) и сколько стоит билет. Интерфейс на русском, английском и норвежском.
+[English version](README.en.md)
 
-Данные берутся из открытых API [Entur](https://developer.entur.no) (лицензия NLOD): Geocoder v3 для поиска и остановок рядом, Journey Planner v3 (GraphQL) для отправлений. Карта: OpenStreetMap, [Leaflet](https://leafletjs.com).
+Nettside for Norge: finn en holdeplass på kartet eller søk etter en by, og se når neste buss går (med sanntid) og hva billetten koster. Grensesnittet finnes på norsk, engelsk og russisk.
 
-## Запуск
+Dataene kommer fra Entur sine åpne API-er ([developer.entur.no](https://developer.entur.no), lisens NLOD): Geocoder v3 til søk og holdeplasser i nærheten, og Journey Planner v3 (GraphQL) til avganger. Kartet bruker OpenStreetMap og [Leaflet](https://leafletjs.com).
 
-Нужен Node.js 20 или новее. Пакеты ставить не нужно, у проекта нет зависимостей.
+## Kjør prosjektet
 
-```bash
-npm start        # сайт на http://localhost:3000
-npm run check    # проверка связи с настоящим Entur, по строке на каждый запрос
-npm test         # тесты API на тестовом Entur, интернет не нужен
-```
-
-Перед публикацией задайте свой идентификатор, Entur просит формат `компания-приложение`:
+Du trenger Node.js 20 eller nyere. Det er ingen avhengigheter, så du slipper `npm install`.
 
 ```bash
-ET_CLIENT_NAME=moyakompaniya-busstider npm start
+npm start        # nettsiden på http://localhost:3000
+npm run check    # tester kontakten med det ekte Entur, én linje per forespørsel
+npm test         # API-tester mot et testoppsett av Entur, ingen internett nødvendig
 ```
 
-Без заголовка действуют жёсткие лимиты, с ним значительно мягче (см. [Rate limiting](https://developer.entur.no/docs/open-services/journey-planner/rate-limiting)). Порт меняется переменной `PORT`.
+Før du publiserer, sett din egen identifikator. Entur ber om formatet `selskap-applikasjon`:
 
-## Что умеет сайт
-
-- Поиск города, района или остановки с подсказками (стрелки и Enter работают).
-- Карта с остановками и кнопка «рядом со мной». Если браузеру уже разрешено местоположение, сайт сам откроется там, где вы.
-- Список ближайших остановок к центру карты с расстоянием.
-- Табло отправлений с реальным временем: задержки, отмены, платформа. Рейсы одной линии в одном направлении объединены в строку («Далее: 15 мин, 12:05»). Фильтр по виду транспорта.
-- Вкладка «Билет»: цена по числу зон для взрослого и льготного, цена в автобусе, правила проезда.
-- Ссылка на остановку (`#stop=NSR:StopPlace:...`), её можно отправить другу.
-- Светлая и тёмная тема по настройке системы, работает на телефоне.
-
-## Как устроено
-
-```
-браузер ── /api/* ──> server.js ──> lib/entur.js ──> api.entur.io
-   │                      │
-   │                      └── data/fares.json   цены операторов (вручную, ru/en/no)
-   └── public/             app.js, i18n.js, style.css, Leaflet
+```bash
+ET_CLIENT_NAME=mittselskap-busstider npm start
 ```
 
-| Метод | Что делает |
+Uten denne headeren gjelder strenge grenser, med den er de mye romsligere (se [Rate limiting](https://developer.entur.no/docs/open-services/journey-planner/rate-limiting)). Porten endres med miljøvariabelen `PORT`.
+
+## Funksjoner
+
+- Søk etter by, område eller holdeplass med forslag mens du skriver (piltaster og Enter fungerer).
+- Kart med holdeplasser og en «nær meg»-knapp. Hvis nettleseren allerede har tilgang til posisjonen din, åpner siden der du er.
+- Liste over de nærmeste holdeplassene fra kartets midtpunkt, med avstand.
+- Avgangstavle med sanntid: forsinkelser, innstilte avganger og plattform. Avganger på samme linje og i samme retning slås sammen til én rad («Deretter: 15 min, 12:05»). Filter på transportmiddel.
+- Fanen «Billett»: pris per antall soner for voksne og honnør, pris om bord og regler for reisen.
+- Lenke til en holdeplass (`#stop=NSR:StopPlace:...`) som du kan sende videre.
+- Lys og mørk drakt etter systeminnstillingen, og fungerer på mobil.
+
+## Slik er det bygget
+
+```
+nettleser ── /api/* ──> server.js ──> lib/entur.js ──> api.entur.io
+    │                       │
+    │                       └── data/fares.json   operatørenes priser (manuelt, ru/en/no)
+    └── public/             app.js, i18n.js, style.css, Leaflet
+```
+
+| Metode | Hva den gjør |
 |---|---|
-| `GET /api/search?q=` | Автодополнение: города, районы, остановки (Geocoder `/v3/autocomplete`) |
-| `GET /api/stops?lat&lon&radius` | Остановки вокруг точки, радиус до 3 км (`/v3/reverse`) |
-| `GET /api/departures?id=NSR:StopPlace:337` | Отправления на 3 часа (GraphQL `stopPlace.estimatedCalls`) |
-| `GET /api/fares?authority=` | Тарифы оператора из `data/fares.json` |
+| `GET /api/search?q=` | Autofullføring: byer, områder og holdeplasser (Geocoder `/v3/autocomplete`) |
+| `GET /api/stops?lat&lon&radius` | Holdeplasser rundt et punkt, radius opptil 3 km (`/v3/reverse`) |
+| `GET /api/departures?id=NSR:StopPlace:337` | Avganger de neste 3 timene (GraphQL `stopPlace.estimatedCalls`) |
+| `GET /api/fares?authority=` | Operatørens takster fra `data/fares.json` |
 
-Что делает сервер, а не браузер:
+Dette gjør serveren, ikke nettleseren:
 
-- Проверяет все входные параметры (диапазоны координат, формат id остановки).
-- Кэширует ответы Entur: поиск 60 секунд, остановки 5 минут, отправления 15 секунд.
-- Ограничивает частоту: 120 запросов в минуту с одного адреса.
-- Возвращает ошибки как коды (`rate_limited`, `upstream_failed`, ...), а текст на нужном языке подставляет браузер.
-- Отдаёт статику только из `public/` и ставит заголовки безопасности (CSP).
+- Validerer alle parametere (koordinatområder og formatet på holdeplass-id).
+- Mellomlagrer svar fra Entur: søk i 60 sekunder, holdeplasser i 5 minutter og avganger i 15 sekunder.
+- Begrenser antall forespørsler til 120 per minutt per adresse.
+- Returnerer feil som koder (`rate_limited`, `upstream_failed`, ...), og nettleseren viser teksten på valgt språk.
+- Serverer bare filer fra `public/` og setter sikkerhetsheadere (CSP).
 
-Весь текст из API выводится в страницу через `textContent`, а не `innerHTML`, поэтому строки от Entur не могут внедрить разметку.
+All tekst fra API-ene settes inn på siden med `textContent`, ikke `innerHTML`, slik at strenger fra Entur ikke kan injisere HTML.
 
-## Картинка
+## Bildet
 
-Автобус на стартовом экране лежит в `public/img/bus.webp`: это вырезанный из фона кадр с прозрачностью (WebP, 65 КБ). Чтобы заменить, положите файл с тем же именем, фон должен быть прозрачным, а автобус смотреть вправо.
+Bussen på startskjermen ligger i `public/img/bus.webp`. Det er et utklipp med gjennomsiktig bakgrunn (WebP, 65 KB). For å bytte det, legg en fil med samme navn på plassen. Bakgrunnen må være gjennomsiktig, og bussen må peke mot høyre.
 
-## Языки
+## Språk
 
-Язык выбирается по настройке браузера и запоминается в `localStorage`. Все строки лежат в `public/i18n.js`. Чтобы добавить язык, допишите его в `LANGS`, `FLAGS` и словарь `dict`, а в `data/fares.json` добавьте перевод в `notes`, `zoneLabel` и `special`.
+Språket velges etter nettleserens innstilling og lagres i `localStorage`. Alle tekster ligger i `public/i18n.js`. For å legge til et språk, føy det til i `LANGS`, `FLAGS` og ordboken `dict`, og legg til oversettelser i `notes`, `zoneLabel` og `special` i `data/fares.json`.
 
-## Цены
+## Priser
 
-У Entur нет открытого API с ценами на билеты, поэтому тарифы лежат в `data/fares.json`, собранные с официальных сайтов. У каждого оператора указаны дата действия и ссылка на источник, они показываются на сайте.
+Entur har ikke noe åpent API for billettpriser, så takstene ligger i `data/fares.json` og er hentet manuelt fra operatørenes egne nettsider. Hver operatør har en gyldighetsdato og en lenke til kilden, og begge vises på siden.
 
-| Оператор | Что есть | Действует с |
+| Operatør | Innhold | Gjelder fra |
 |---|---|---|
-| Brakar (Бускерюд) | единый билет по 10 зонам, взрослый и льготный, городской билет | 27.01.2026 |
-| AKT (Агдер) | единый билет по 6 зонам, цена в приложении и наличными | 01.02.2026 |
-| Ruter (Осло, Акерсхус) | единый билет зоны 1, проездной на 30 дней зоны 1 | 25.01.2026 |
+| Brakar (Buskerud) | enkeltbillett for 10 soner, voksen og honnør, bybillett | 27.01.2026 |
+| AKT (Agder) | enkeltbillett for 6 soner, pris i appen og kontant om bord | 01.02.2026 |
+| Ruter (Oslo og Akershus) | enkeltbillett for sone 1, 30-dagersbillett for sone 1 | 25.01.2026 |
 
-Для остальных операторов сайт показывает ссылку на их тарифы. Тарифы обновляются раз в год, обычно в январе, так что проверяйте файл. Цены Ruter для зон, кроме первой, и льготные цены на единый билет в таблице отсутствуют: в доступных источниках я их не нашёл.
+For andre operatører viser siden en lenke til deres takster. Takstene oppdateres normalt én gang i året, vanligvis i januar, så sjekk filen jevnlig. Ruters priser for andre soner enn sone 1, og honnørpriser på enkeltbillett, mangler i tabellen fordi jeg ikke fant dem i tilgjengelige kilder.
 
-## Тесты
+## Tester
 
-`npm test` поднимает тестовый Entur (`test/fake-entur.mjs`) и настоящий сервер, который ходит в него вместо api.entur.io (через переменные `ENTUR_GEOCODER_URL` и `ENTUR_JOURNEY_PLANNER_URL`). Проверяется поиск, остановки рядом, отправления (задержки, отмены, оператор), ошибки Entur, валидация, таблицы цен на согласованность и защита статики. Данные в тестовом Entur выдуманные и нужны только тестам, сайт при `npm start` к нему не обращается.
+`npm test` starter et testoppsett av Entur (`test/fake-entur.mjs`) og den ekte serveren, som kaller testoppsettet i stedet for api.entur.io (via miljøvariablene `ENTUR_GEOCODER_URL` og `ENTUR_JOURNEY_PLANNER_URL`). Testene dekker søk, holdeplasser i nærheten, avganger (forsinkelser, innstillinger og operatør), feil fra Entur, validering, konsistens i pristabellene og beskyttelse av statiske filer. Dataene i testoppsettet er oppdiktet og brukes bare av testene. Nettsiden bruker dem aldri når du kjører `npm start`.
 
-## Идеи на потом
+## Ideer videre
 
-- Сообщения о сбоях и отменах (`situations` в GraphQL).
-- Маршрут из точки А в точку Б (запрос `trip`).
-- Больше операторов в `data/fares.json`.
-- Свои тайлы карты (MapTiler и подобные), если сайт станет популярным.
+- Driftsmeldinger og innstillinger (`situations` i GraphQL).
+- Reiseforslag fra punkt A til punkt B (spørringen `trip`).
+- Flere operatører i `data/fares.json`.
+- Egne kartfliser (MapTiler og lignende) hvis siden blir populær.
 
-## Лицензии и условия
+## Lisenser og vilkår
 
-- Данные: Entur, [NLOD](https://data.norge.no/nlod/en/2.0).
-- Карта: © участники [OpenStreetMap](https://www.openstreetmap.org/copyright). Стандартные тайлы подходят для личных проектов и небольшой нагрузки ([политика](https://operations.osmfoundation.org/policies/tiles/)). Для публичного сайта с большим трафиком нужен другой провайдер: поменяйте адрес в `initMap` в `public/app.js`. В тёмной теме подложка затемняется CSS-фильтром.
+- Data: Entur, [NLOD](https://data.norge.no/nlod/en/2.0).
+- Kart: © bidragsytere til [OpenStreetMap](https://www.openstreetmap.org/copyright). Standardflisene passer for personlige prosjekter og lav belastning ([retningslinjer](https://operations.osmfoundation.org/policies/tiles/)). For en offentlig side med mye trafikk trengs en annen leverandør: bytt adressen i `initMap` i `public/app.js`. I mørk drakt mørklegges kartet med et CSS-filter.
